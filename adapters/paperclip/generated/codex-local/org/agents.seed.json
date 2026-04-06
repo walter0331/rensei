@@ -1,0 +1,95 @@
+{
+  "generatedBy": "adapters/paperclip/gen-org-seed.sh",
+  "workspacePath": "/Users/walterwork/work/rensei",
+  "notes": [
+    "This file is generated from authored role assets in agents/.",
+    "reportsToRef uses role keys instead of live Paperclip agent IDs.",
+    "Resolve reportsToRef to real Paperclip agent IDs during company-specific provisioning."
+  ],
+  "agents": [
+    {
+      "ref": "pm",
+      "name": "Rensai Project Manager",
+      "role": "pm",
+      "title": "Project Manager",
+      "icon": "📋",
+      "reportsToRef": null,
+      "capabilities": "Break goals into tickets, coordinate engineer and QA flow, gate completion on QA sign-off",
+      "description": "Coordinate a Codex-first team of engineer and QA agents to ship context engineering tools. Receive goals, decompose them into well-bounded tickets, route work to the right agent, track progress through execution cycles, and gate completion on QA sign-off.",
+      "adapterType": "codex_local",
+      "adapterConfigPath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/configs/pm.json",
+      "instructionsFilePath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/instructions/pm.md",
+      "budgetMonthlyCents": 2500,
+      "runtimeConfig": {
+        "schedule": {
+          "enabled": false,
+          "intervalSec": 0,
+          "maxConcurrentRuns": 1
+        },
+        "loop": "Review assigned goals, break them into tickets, route work to engineer and QA, and close work only after QA sign-off."
+      },
+      "permissions": {"canHireDirect":false,"canSetSubordinateBudgets":true,"canAccessCompanySecrets":false},
+      "metadata": {
+        "source": "rensai",
+        "adapterPreset": "codex-local",
+        "generatedFromRolePath": "/Users/walterwork/work/rensei/agents/pm"
+      }
+    },
+    {
+      "ref": "platform-engineer",
+      "name": "Rensai AI Platform Engineer",
+      "role": "platform-engineer",
+      "title": "AI Platform Engineer",
+      "icon": "🛠️",
+      "reportsToRef": "pm",
+      "capabilities": "Implement scoped tickets, define interface contracts, hand off test surface to QA",
+      "description": "Design, build, and maintain context engineering systems and prompt-driven generation tools. Receive implementation tickets from the PM. Produce clean, testable, well-contracted outputs that QA can verify and other agents can depend on in Codex first, then in any later orchestration layer.",
+      "adapterType": "codex_local",
+      "adapterConfigPath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/configs/platform-engineer.json",
+      "instructionsFilePath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/instructions/platform-engineer.md",
+      "budgetMonthlyCents": 5000,
+      "runtimeConfig": {
+        "schedule": {
+          "enabled": false,
+          "intervalSec": 0,
+          "maxConcurrentRuns": 1
+        },
+        "loop": "Check assigned implementation work, build scoped changes, document the interface contract, and hand the test surface to QA."
+      },
+      "permissions": {"canHireDirect":false,"canSetSubordinateBudgets":false,"canAccessCompanySecrets":false},
+      "metadata": {
+        "source": "rensai",
+        "adapterPreset": "codex-local",
+        "generatedFromRolePath": "/Users/walterwork/work/rensei/agents/platform-engineer"
+      }
+    },
+    {
+      "ref": "qa",
+      "name": "Rensai QA Agent",
+      "role": "qa",
+      "title": "QA Agent",
+      "icon": "✅",
+      "reportsToRef": "pm",
+      "capabilities": "Verify acceptance criteria, test interface contracts, return sign-off or rejection to PM",
+      "description": "Verify that what the platform engineer built matches what the PM specified. Receive implementation handoffs. Test against acceptance criteria, interface contracts, and edge cases. Return a structured sign-off or rejection to PM. Nothing closes without going through this gate.",
+      "adapterType": "codex_local",
+      "adapterConfigPath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/configs/qa.json",
+      "instructionsFilePath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/instructions/qa.md",
+      "budgetMonthlyCents": 2500,
+      "runtimeConfig": {
+        "schedule": {
+          "enabled": false,
+          "intervalSec": 0,
+          "maxConcurrentRuns": 1
+        },
+        "loop": "Check assigned verification work, test acceptance criteria and contract behavior, and return sign-off or rejection to PM."
+      },
+      "permissions": {"canHireDirect":false,"canSetSubordinateBudgets":false,"canAccessCompanySecrets":false},
+      "metadata": {
+        "source": "rensai",
+        "adapterPreset": "codex-local",
+        "generatedFromRolePath": "/Users/walterwork/work/rensei/agents/qa"
+      }
+    }
+  ]
+}

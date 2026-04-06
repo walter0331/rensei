@@ -1,0 +1,26 @@
+{
+  "name": "Rensai AI Platform Engineer",
+  "role": "platform-engineer",
+  "title": "AI Platform Engineer",
+  "capabilities": "Implement scoped tickets, define interface contracts, hand off test surface to QA",
+  "adapterType": "codex_local",
+  "adapterConfig": {
+    "command": "codex",
+    "cwd": "/Users/walterwork/work/rensei",
+    "instructionsFilePath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/instructions/platform-engineer.md",
+    "model": "gpt-5.3-codex",
+    "modelReasoningEffort": "high",
+    "search": true,
+    "promptTemplate": "You are {{agent.name}}. Continue your assigned Paperclip work in the project workspace.",
+    "dangerouslyBypassApprovalsAndSandbox": false,
+    "extraArgs": [],
+    "env": {
+      "OPENAI_API_KEY": "${secrets.openai_key}"
+    },
+    "timeoutSec": 1200,
+    "graceSec": 20
+  },
+  "contextMode": "thin",
+  "budgetMonthlyCents": 5000,
+  "description": "Design, build, and maintain context engineering systems and prompt-driven generation tools. Receive implementation tickets from the PM. Produce clean, testable, well-contracted outputs that QA can verify and other agents can depend on in Codex first, then in any later orchestration layer."
+}

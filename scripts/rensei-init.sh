@@ -8,10 +8,11 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 usage() {
   cat <<'EOF'
 Usage:
-  ./scripts/rensei-init.sh init website <target>
+  ./scripts/rensei-init.sh init <preset> <target>
 
 Bootstraps the Codex-first PM -> Engineer -> QA runtime into <target>
-using the website preset defined in presets/website.toml.
+using a preset defined in presets/<preset>.toml.
+Bootstrap ownership is documented in BOOTSTRAP.md.
 EOF
 }
 
@@ -95,9 +96,8 @@ main() {
   TARGET_DIR="$3"
 
   [[ "$command" == "init" ]] || die "unsupported command: $command"
-  [[ "$preset_name" == "website" ]] || die "unsupported preset: $preset_name"
 
- local preset_file="$REPO_ROOT/presets/$preset_name.toml"
+  local preset_file="$REPO_ROOT/presets/$preset_name.toml"
   [[ -f "$preset_file" ]] || die "missing preset file: presets/$preset_name.toml"
 
   mkdir -p "$TARGET_DIR"
@@ -144,7 +144,7 @@ main() {
 
   echo "Bootstrapped '$preset_name' preset into: $TARGET_DIR"
   echo "Invocation:"
-  echo "  ./scripts/rensei-init.sh init website $TARGET_DIR"
+  echo "  ./scripts/rensei-init.sh init $preset_name $TARGET_DIR"
 }
 
 main "$@"

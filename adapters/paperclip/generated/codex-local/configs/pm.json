@@ -1,0 +1,26 @@
+{
+  "name": "Rensai Project Manager",
+  "role": "pm",
+  "title": "Project Manager",
+  "capabilities": "Break goals into tickets, coordinate engineer and QA flow, gate completion on QA sign-off",
+  "adapterType": "codex_local",
+  "adapterConfig": {
+    "command": "codex",
+    "cwd": "/Users/walterwork/work/rensei",
+    "instructionsFilePath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/instructions/pm.md",
+    "model": "gpt-5.3-codex",
+    "modelReasoningEffort": "medium",
+    "search": true,
+    "promptTemplate": "You are {{agent.name}}. Continue your assigned Paperclip work in the project workspace.",
+    "dangerouslyBypassApprovalsAndSandbox": false,
+    "extraArgs": [],
+    "env": {
+      "OPENAI_API_KEY": "${secrets.openai_key}"
+    },
+    "timeoutSec": 900,
+    "graceSec": 20
+  },
+  "contextMode": "thin",
+  "budgetMonthlyCents": 2500,
+  "description": "Coordinate a Codex-first team of engineer and QA agents to ship context engineering tools. Receive goals, decompose them into well-bounded tickets, route work to the right agent, track progress through execution cycles, and gate completion on QA sign-off."
+}

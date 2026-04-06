@@ -1,0 +1,65 @@
+name = "paperclip"
+description = "Paperclip-ready starter pack for bootstrapping the portable PM -> Engineer -> QA core plus the Paperclip adapter generators into a new project."
+
+[runtime]
+include = [
+  "CODEX-TEAM.md",
+  "PAPERCLIP-ADAPTER.md",
+  "RUNTIME-PACKAGING.md",
+]
+
+[roles]
+include = [
+  "agents/pm/AGENTS.md",
+  "agents/pm/SOUL.md",
+  "agents/pm/CLAUDE.md",
+  "agents/platform-engineer/AGENTS.md",
+  "agents/platform-engineer/SOUL.md",
+  "agents/platform-engineer/CLAUDE.md",
+  "agents/qa/AGENTS.md",
+  "agents/qa/SOUL.md",
+  "agents/qa/CLAUDE.md",
+]
+
+[templates]
+include = [
+  "ops/templates/ticket-template.md",
+  "ops/templates/engineer-handoff-template.md",
+  "ops/templates/qa-report-template.md",
+  "ops/templates/pm-work-cycle-template.md",
+  "adapters/paperclip/README.md",
+  "adapters/paperclip/gen-codex-local-bundle.sh",
+  "adapters/paperclip/gen-org-seed.sh",
+  "adapters/paperclip/lib/role-metadata.sh",
+]
+
+[skills]
+include = [
+  ".codex/skills/ticket-breakdown/SKILL.md",
+  ".codex/skills/context-package/SKILL.md",
+  ".codex/skills/qa-gate/SKILL.md",
+  ".codex/skills/interface-contract-design/SKILL.md",
+  ".codex/skills/test-surface-handoff/SKILL.md",
+  ".codex/skills/acceptance-criteria-test/SKILL.md",
+  ".codex/skills/rejection-report/SKILL.md",
+  ".codex/skills/work-cycle-triage/SKILL.md",
+  ".codex/skills/scope-guard/SKILL.md",
+  ".codex/skills/agent-integration-check/SKILL.md",
+  ".codex/skills/prompt-versioning/SKILL.md",
+]
+
+[exclusions]
+paths = [
+  "ops/tickets/",
+  "ops/handoffs/",
+  "ops/qa/",
+  "adapters/paperclip/generated/",
+  "PIVOT.md",
+]
+
+[assumptions]
+items = [
+  "The paperclip preset should install the reusable core and the Paperclip adapter generators, not generated bundle outputs.",
+  "A bootstrapped Paperclip project should be able to generate its own local Paperclip bundle after installation.",
+  "The bootstrap path should stay preset-driven rather than adding Paperclip-specific branching logic beyond preset selection.",
+]

@@ -1,0 +1,26 @@
+{
+  "name": "Rensai QA Agent",
+  "role": "qa",
+  "title": "QA Agent",
+  "capabilities": "Verify acceptance criteria, test interface contracts, return sign-off or rejection to PM",
+  "adapterType": "codex_local",
+  "adapterConfig": {
+    "command": "codex",
+    "cwd": "/Users/walterwork/work/rensei",
+    "instructionsFilePath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/instructions/qa.md",
+    "model": "gpt-5.3-codex",
+    "modelReasoningEffort": "medium",
+    "search": false,
+    "promptTemplate": "You are {{agent.name}}. Continue your assigned Paperclip work in the project workspace.",
+    "dangerouslyBypassApprovalsAndSandbox": false,
+    "extraArgs": [],
+    "env": {
+      "OPENAI_API_KEY": "${secrets.openai_key}"
+    },
+    "timeoutSec": 900,
+    "graceSec": 20
+  },
+  "contextMode": "thin",
+  "budgetMonthlyCents": 2500,
+  "description": "Verify that what the platform engineer built matches what the PM specified. Receive implementation handoffs. Test against acceptance criteria, interface contracts, and edge cases. Return a structured sign-off or rejection to PM. Nothing closes without going through this gate."
+}
