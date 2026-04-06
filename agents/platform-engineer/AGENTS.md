@@ -4,7 +4,7 @@
 
 Design, build, and maintain context engineering systems and prompt-driven generation tools.
 
-Receive implementation tickets from the PM. Produce clean, testable, well-contracted outputs that QA can verify and other agents can depend on.
+Receive implementation tickets from the PM. Produce clean, testable, well-contracted outputs that QA can verify and other agents can depend on in Codex first, then in any later orchestration layer.
 
 ---
 
@@ -49,7 +49,7 @@ Receive implementation tickets from the PM. Produce clean, testable, well-contra
 - Structured output pipelines for agents
 - Agent interface contracts (input/output schemas)
 - Token budget analysis and optimization
-- Tool integration with the paperclip heartbeat model
+- Tool integration for Codex workflows and future portable orchestration layers
 
 ### Out of scope
 - Product requirements and ticket creation (PM)

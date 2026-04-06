@@ -1,7 +1,7 @@
 # Skills to Create
 
 These workflows are too procedural for AGENTS.md or SOUL.md.
-Each should become its own SKILL.md in `.agents/skills/` or `.claude/skills/`.
+Each should become its own SKILL.md in a portable skills directory usable from Codex first.
 
 ---
 
@@ -78,11 +78,11 @@ Each should become its own SKILL.md in `.agents/skills/` or `.claude/skills/`.
 
 ## 6. `agent-integration-check`
 
-**Trigger:** A new tool or system is being integrated with the paperclip heartbeat model or another agent.
+**Trigger:** A new tool or system is being integrated with Codex workflows, another agent, or a future orchestration layer.
 
 **What it does:**
 - Verify the tool's interface matches what the consuming agent expects
-- Check that heartbeat compatibility is correct (stateless vs. stateful behavior)
+- Check runtime compatibility assumptions (stateless vs. stateful behavior, invocation pattern, handoff shape)
 - Confirm budget enforcement hooks are in place
 - Document the integration point for future maintainers
 

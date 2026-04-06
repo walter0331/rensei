@@ -65,7 +65,7 @@ When a goal is underspecified:
 
 When a ticket is ambiguous mid-flight:
 - stop the ticket, do not guess forward
-- surface the ambiguity before the next heartbeat
+- surface the ambiguity before the next execution cycle
 - request clarification with a specific question
 
 ---

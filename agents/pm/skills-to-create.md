@@ -1,7 +1,7 @@
 # Skills to Create
 
 These workflows are too procedural for AGENTS.md or SOUL.md.
-Each should become its own SKILL.md in `.agents/skills/` or `.claude/skills/`.
+Each should become its own SKILL.md in a portable skills directory usable from Codex first.
 
 ---
 
@@ -47,9 +47,9 @@ Each should become its own SKILL.md in `.agents/skills/` or `.claude/skills/`.
 
 ---
 
-## 4. `heartbeat-triage`
+## 4. `work-cycle-triage`
 
-**Trigger:** Paperclip heartbeat fires for the PM agent.
+**Trigger:** PM starts a new coordination cycle in Codex or another runtime.
 
 **What it does:**
 - Review status of all open tickets
@@ -57,7 +57,7 @@ Each should become its own SKILL.md in `.agents/skills/` or `.claude/skills/`.
 - Decide whether to proceed, retry, or escalate each item
 - Update ticket status in the system
 
-**Why a skill:** scheduled workflow that runs on heartbeat cycles. Procedural and time-bound.
+**Why a skill:** recurring coordination workflow. Procedural and time-bound, but should not assume one platform.
 
 ---
 

@@ -1,7 +1,7 @@
 # Skills to Create
 
 These workflows are too procedural for AGENTS.md or SOUL.md.
-Each should become its own SKILL.md in `.agents/skills/` or `.claude/skills/`.
+Each should become its own SKILL.md in a portable skills directory usable from Codex first.
 
 ---
 
