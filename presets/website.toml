@@ -1,0 +1,70 @@
+name = "website"
+description = "Lean starter pack for bootstrapping the Codex-first PM -> Engineer -> QA workflow into a new website project."
+
+[runtime]
+include = [
+  "CODEX-TEAM.md",
+]
+
+[roles]
+include = [
+  "agents/pm/AGENTS.md",
+  "agents/pm/SOUL.md",
+  "agents/pm/CLAUDE.md",
+  "agents/platform-engineer/AGENTS.md",
+  "agents/platform-engineer/SOUL.md",
+  "agents/platform-engineer/CLAUDE.md",
+  "agents/qa/AGENTS.md",
+  "agents/qa/SOUL.md",
+  "agents/qa/CLAUDE.md",
+]
+
+[templates]
+include = [
+  "ops/templates/ticket-template.md",
+  "ops/templates/engineer-handoff-template.md",
+  "ops/templates/qa-report-template.md",
+  "ops/templates/pm-work-cycle-template.md",
+]
+
+[skills]
+include = [
+  ".codex/skills/ticket-breakdown/SKILL.md",
+  ".codex/skills/context-package/SKILL.md",
+  ".codex/skills/qa-gate/SKILL.md",
+  ".codex/skills/interface-contract-design/SKILL.md",
+  ".codex/skills/test-surface-handoff/SKILL.md",
+  ".codex/skills/acceptance-criteria-test/SKILL.md",
+  ".codex/skills/rejection-report/SKILL.md",
+  ".codex/skills/work-cycle-triage/SKILL.md",
+  ".codex/skills/scope-guard/SKILL.md",
+]
+
+exclude = [
+  ".codex/skills/context-tool-spec/SKILL.md",
+  ".codex/skills/context-system-build/SKILL.md",
+  ".codex/skills/prompt-tool-scaffold/SKILL.md",
+  ".codex/skills/token-budget-analysis/SKILL.md",
+  ".codex/skills/agent-integration-check/SKILL.md",
+  ".codex/skills/prompt-versioning/SKILL.md",
+  ".codex/skills/interface-contract-verify/SKILL.md",
+  ".codex/skills/adversarial-context-test/SKILL.md",
+  ".codex/skills/prompt-tool-verify/SKILL.md",
+  ".codex/skills/token-budget-audit/SKILL.md",
+  ".codex/skills/regression-check/SKILL.md",
+]
+
+[exclusions]
+paths = [
+  "ops/tickets/",
+  "ops/handoffs/",
+  "ops/qa/",
+  "PIVOT.md",
+]
+
+[assumptions]
+items = [
+  "The website preset should install the core team loop before website-specific domain skills.",
+  "Role missions stay portable in the first version; website-specific role rewrites are deferred rather than hidden in bootstrap copy logic.",
+  "The bootstrapped project should start with empty ops history and reusable templates only.",
+]

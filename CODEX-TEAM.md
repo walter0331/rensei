@@ -5,7 +5,7 @@
 This document defines the minimum runtime needed to operate the `PM -> Engineer -> QA` team inside Codex.
 
 It is intentionally lightweight.
-The goal is not to recreate Paperclip inside this repo.
+The goal is not to recreate a full orchestration platform inside this repo.
 The goal is to make one reliable team loop work in a shared workspace.
 
 ## What Codex Can Do Now
@@ -20,7 +20,7 @@ Codex is not, by itself, a full company control plane.
 It does not natively provide:
 - org chart state
 - ticket database
-- heartbeat scheduling
+- automated cycle scheduling
 - company-level budget governance
 - persistent autonomous operations across sessions
 
@@ -224,7 +224,7 @@ This is the best mode after the first successful pilot.
 
 An external scheduler or orchestration layer triggers work cycles and routes artifacts.
 
-This can be added later through Paperclip or another adapter.
+This can be added later through a separate adapter or orchestration layer.
 
 ## What Is Missing Right Now
 
