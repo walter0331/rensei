@@ -1,0 +1,18 @@
+{
+  "ref": "qa",
+  "title": "QA Agent",
+  "displayName": "Rensai QA Agent",
+  "capabilities": "Verify acceptance criteria, test interface contracts, return sign-off or rejection to PM",
+  "reasoning": "medium",
+  "search": false,
+  "timeoutSec": 900,
+  "budgetMonthlyCents": 2500,
+  "reportsToRef": "pm",
+  "runtimeLoop": "Check assigned verification work, test acceptance criteria and contract behavior, and return sign-off or rejection to PM.",
+  "icon": "QA",
+  "permissions": {
+    "canHireDirect": false,
+    "canSetSubordinateBudgets": false,
+    "canAccessCompanySecrets": false
+  }
+}

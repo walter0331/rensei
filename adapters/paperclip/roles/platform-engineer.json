@@ -1,0 +1,18 @@
+{
+  "ref": "platform-engineer",
+  "title": "AI Platform Engineer",
+  "displayName": "Rensai AI Platform Engineer",
+  "capabilities": "Implement scoped tickets, define interface contracts, hand off test surface to QA",
+  "reasoning": "high",
+  "search": true,
+  "timeoutSec": 1200,
+  "budgetMonthlyCents": 5000,
+  "reportsToRef": "pm",
+  "runtimeLoop": "Check assigned implementation work, build scoped changes, document the interface contract, and hand the test surface to QA.",
+  "icon": "ENG",
+  "permissions": {
+    "canHireDirect": false,
+    "canSetSubordinateBudgets": false,
+    "canAccessCompanySecrets": false
+  }
+}

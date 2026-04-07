@@ -6,7 +6,7 @@
       "ref": "pm",
       "order": 1,
       "method": "POST",
-      "url": "POST /api/companies/{companyId}/agents",
+      "url": "/api/companies/{companyId}/agents",
       "dependsOnRefs": [],
       "requestBody": {
         "name": "Rensai Project Manager",
@@ -45,13 +45,13 @@
       "ref": "platform-engineer",
       "order": 2,
       "method": "POST",
-      "url": "POST /api/companies/{companyId}/agents",
+      "url": "/api/companies/{companyId}/agents",
       "dependsOnRefs": [
         "pm"
       ],
       "requestBody": {
         "name": "Rensai AI Platform Engineer",
-        "role": "platform-engineer",
+        "role": "engineer",
         "title": "AI Platform Engineer",
         "capabilities": "Implement scoped tickets, define interface contracts, hand off test surface to QA",
         "adapterType": "codex_local",
@@ -86,7 +86,7 @@
       "ref": "qa",
       "order": 3,
       "method": "POST",
-      "url": "POST /api/companies/{companyId}/agents",
+      "url": "/api/companies/{companyId}/agents",
       "dependsOnRefs": [
         "pm"
       ],

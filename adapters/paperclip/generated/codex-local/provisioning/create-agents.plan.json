@@ -54,7 +54,7 @@
       ],
       "requestBody": {
         "name": "Rensai AI Platform Engineer",
-        "role": "platform-engineer",
+        "role": "engineer",
         "title": "AI Platform Engineer",
         "capabilities": "Implement scoped tickets, define interface contracts, hand off test surface to QA",
         "adapterType": "codex_local",

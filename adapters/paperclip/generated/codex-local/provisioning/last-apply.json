@@ -1,0 +1,155 @@
+{
+  "generatedFromPlan": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/provisioning/create-agents.plan.json",
+  "mode": "apply",
+  "applied": [
+    {
+      "ref": "pm",
+      "status": "created",
+      "agentId": "539609ad-2080-4257-9d08-f3088f921d9c",
+      "responseBody": {
+        "id": "539609ad-2080-4257-9d08-f3088f921d9c",
+        "companyId": "3778cbc5-d643-46ff-831a-91bf32d57eb2",
+        "name": "Rensai Project Manager",
+        "role": "pm",
+        "title": "Project Manager",
+        "icon": null,
+        "status": "idle",
+        "reportsTo": null,
+        "capabilities": "Break goals into tickets, coordinate engineer and QA flow, gate completion on QA sign-off",
+        "adapterType": "codex_local",
+        "adapterConfig": {
+          "model": "gpt-5.3-codex",
+          "adapter": "codex_local",
+          "configPath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/configs/pm.json",
+          "instructionsFilePath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/instructions/pm.md",
+          "dangerouslyBypassApprovalsAndSandbox": true
+        },
+        "runtimeConfig": {
+          "loop": "Review assigned goals, break them into tickets, route work to engineer and QA, and close work only after QA sign-off.",
+          "schedule": {
+            "enabled": false,
+            "intervalSec": 0,
+            "maxConcurrentRuns": 1
+          }
+        },
+        "budgetMonthlyCents": 2500,
+        "spentMonthlyCents": 0,
+        "pauseReason": null,
+        "pausedAt": null,
+        "permissions": {
+          "canCreateAgents": false
+        },
+        "lastHeartbeatAt": null,
+        "metadata": {
+          "source": "rensai",
+          "adapterPreset": "codex-local",
+          "generatedFromRolePath": "/Users/walterwork/work/rensei/agents/pm"
+        },
+        "createdAt": "2026-04-07T05:31:48.603Z",
+        "updatedAt": "2026-04-07T05:31:48.603Z",
+        "urlKey": "rensai-project-manager"
+      }
+    },
+    {
+      "ref": "platform-engineer",
+      "status": "created",
+      "agentId": "f0c3138b-a214-4887-ba4f-7e9d9b3f189c",
+      "responseBody": {
+        "id": "f0c3138b-a214-4887-ba4f-7e9d9b3f189c",
+        "companyId": "3778cbc5-d643-46ff-831a-91bf32d57eb2",
+        "name": "Rensai AI Platform Engineer",
+        "role": "engineer",
+        "title": "AI Platform Engineer",
+        "icon": null,
+        "status": "idle",
+        "reportsTo": "539609ad-2080-4257-9d08-f3088f921d9c",
+        "capabilities": "Implement scoped tickets, define interface contracts, hand off test surface to QA",
+        "adapterType": "codex_local",
+        "adapterConfig": {
+          "model": "gpt-5.3-codex",
+          "adapter": "codex_local",
+          "configPath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/configs/platform-engineer.json",
+          "instructionsFilePath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/instructions/platform-engineer.md",
+          "dangerouslyBypassApprovalsAndSandbox": true
+        },
+        "runtimeConfig": {
+          "loop": "Check assigned implementation work, build scoped changes, document the interface contract, and hand the test surface to QA.",
+          "schedule": {
+            "enabled": false,
+            "intervalSec": 0,
+            "maxConcurrentRuns": 1
+          }
+        },
+        "budgetMonthlyCents": 5000,
+        "spentMonthlyCents": 0,
+        "pauseReason": null,
+        "pausedAt": null,
+        "permissions": {
+          "canCreateAgents": false
+        },
+        "lastHeartbeatAt": null,
+        "metadata": {
+          "source": "rensai",
+          "adapterPreset": "codex-local",
+          "generatedFromRolePath": "/Users/walterwork/work/rensei/agents/platform-engineer"
+        },
+        "createdAt": "2026-04-07T05:31:48.619Z",
+        "updatedAt": "2026-04-07T05:31:48.619Z",
+        "urlKey": "rensai-ai-platform-engineer"
+      }
+    },
+    {
+      "ref": "qa",
+      "status": "created",
+      "agentId": "430b3d77-d536-4c70-b59a-20a6f39aacdc",
+      "responseBody": {
+        "id": "430b3d77-d536-4c70-b59a-20a6f39aacdc",
+        "companyId": "3778cbc5-d643-46ff-831a-91bf32d57eb2",
+        "name": "Rensai QA Agent",
+        "role": "qa",
+        "title": "QA Agent",
+        "icon": null,
+        "status": "idle",
+        "reportsTo": "539609ad-2080-4257-9d08-f3088f921d9c",
+        "capabilities": "Verify acceptance criteria, test interface contracts, return sign-off or rejection to PM",
+        "adapterType": "codex_local",
+        "adapterConfig": {
+          "model": "gpt-5.3-codex",
+          "adapter": "codex_local",
+          "configPath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/configs/qa.json",
+          "instructionsFilePath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/instructions/qa.md",
+          "dangerouslyBypassApprovalsAndSandbox": true
+        },
+        "runtimeConfig": {
+          "loop": "Check assigned verification work, test acceptance criteria and contract behavior, and return sign-off or rejection to PM.",
+          "schedule": {
+            "enabled": false,
+            "intervalSec": 0,
+            "maxConcurrentRuns": 1
+          }
+        },
+        "budgetMonthlyCents": 2500,
+        "spentMonthlyCents": 0,
+        "pauseReason": null,
+        "pausedAt": null,
+        "permissions": {
+          "canCreateAgents": false
+        },
+        "lastHeartbeatAt": null,
+        "metadata": {
+          "source": "rensai",
+          "adapterPreset": "codex-local",
+          "generatedFromRolePath": "/Users/walterwork/work/rensei/agents/qa"
+        },
+        "createdAt": "2026-04-07T05:31:48.635Z",
+        "updatedAt": "2026-04-07T05:31:48.635Z",
+        "urlKey": "rensai-qa-agent"
+      }
+    }
+  ],
+  "resolvedRefs": {
+    "pm": "539609ad-2080-4257-9d08-f3088f921d9c",
+    "platform-engineer": "f0c3138b-a214-4887-ba4f-7e9d9b3f189c",
+    "qa": "430b3d77-d536-4c70-b59a-20a6f39aacdc"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "orgId": "3778cbc5-d643-46ff-831a-91bf32d57eb2",
+  "baseUrl": "http://127.0.0.1:3100",
+  "configPath": "/Users/walterwork/work/rensei/adapters/paperclip/examples/agents.yaml",
+  "workspace": "/Users/walterwork/work/rensei",
+  "pm": {
+    "id": "539609ad-2080-4257-9d08-f3088f921d9c",
+    "name": "Rensai Project Manager",
+    "role": "pm"
+  },
+  "actions": [
+    {
+      "ref": "platform-engineer",
+      "action": "noop-existing",
+      "agentId": "f0c3138b-a214-4887-ba4f-7e9d9b3f189c",
+      "name": "Rensai AI Platform Engineer",
+      "reportsTo": "539609ad-2080-4257-9d08-f3088f921d9c"
+    },
+    {
+      "ref": "qa",
+      "action": "noop-existing",
+      "agentId": "430b3d77-d536-4c70-b59a-20a6f39aacdc",
+      "name": "Rensai QA Agent",
+      "reportsTo": "539609ad-2080-4257-9d08-f3088f921d9c"
+    }
+  ]
+}

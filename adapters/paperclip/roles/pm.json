@@ -1,0 +1,18 @@
+{
+  "ref": "pm",
+  "title": "Project Manager",
+  "displayName": "Rensai Project Manager",
+  "capabilities": "Break goals into tickets, coordinate engineer and QA flow, gate completion on QA sign-off",
+  "reasoning": "medium",
+  "search": true,
+  "timeoutSec": 900,
+  "budgetMonthlyCents": 2500,
+  "reportsToRef": null,
+  "runtimeLoop": "Review assigned goals, break them into tickets, route work to engineer and QA, and close work only after QA sign-off.",
+  "icon": "PM",
+  "permissions": {
+    "canHireDirect": false,
+    "canSetSubordinateBudgets": true,
+    "canAccessCompanySecrets": false
+  }
+}

@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+usage() {
+  cat <<'EOF'
+Usage:
+  ./renzai sync paperclip --org <org-id> --config ./agents.yaml [--base-url <url>] [--api-token <token>]
+
+Commands:
+  sync paperclip    Import missing project agents into an existing Paperclip org and enforce PM reporting links.
+EOF
+}
+
+main() {
+  if [[ $# -lt 2 ]]; then
+    usage
+    exit 1
+  fi
+
+  local command="$1"
+  local target="$2"
+  shift 2
+
+  if [[ "$command" == "sync" && "$target" == "paperclip" ]]; then
+    exec python3 "$SCRIPT_DIR/adapters/paperclip/python/sync_existing_org.py" "$@"
+  fi
+
+  usage
+  exit 1
+}
+
+main "$@"

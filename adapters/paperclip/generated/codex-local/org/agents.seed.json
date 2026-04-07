@@ -12,7 +12,7 @@
       "name": "Rensai Project Manager",
       "role": "pm",
       "title": "Project Manager",
-      "icon": "📋",
+      "icon": "PM",
       "reportsToRef": null,
       "capabilities": "Break goals into tickets, coordinate engineer and QA flow, gate completion on QA sign-off",
       "description": "Coordinate a Codex-first team of engineer and QA agents to ship context engineering tools. Receive goals, decompose them into well-bounded tickets, route work to the right agent, track progress through execution cycles, and gate completion on QA sign-off.",
@@ -28,7 +28,11 @@
         },
         "loop": "Review assigned goals, break them into tickets, route work to engineer and QA, and close work only after QA sign-off."
       },
-      "permissions": {"canHireDirect":false,"canSetSubordinateBudgets":true,"canAccessCompanySecrets":false},
+      "permissions": {
+        "canHireDirect": false,
+        "canSetSubordinateBudgets": true,
+        "canAccessCompanySecrets": false
+      },
       "metadata": {
         "source": "rensai",
         "adapterPreset": "codex-local",
@@ -38,9 +42,9 @@
     {
       "ref": "platform-engineer",
       "name": "Rensai AI Platform Engineer",
-      "role": "platform-engineer",
+      "role": "engineer",
       "title": "AI Platform Engineer",
-      "icon": "🛠️",
+      "icon": "ENG",
       "reportsToRef": "pm",
       "capabilities": "Implement scoped tickets, define interface contracts, hand off test surface to QA",
       "description": "Design, build, and maintain context engineering systems and prompt-driven generation tools. Receive implementation tickets from the PM. Produce clean, testable, well-contracted outputs that QA can verify and other agents can depend on in Codex first, then in any later orchestration layer.",
@@ -56,7 +60,11 @@
         },
         "loop": "Check assigned implementation work, build scoped changes, document the interface contract, and hand the test surface to QA."
       },
-      "permissions": {"canHireDirect":false,"canSetSubordinateBudgets":false,"canAccessCompanySecrets":false},
+      "permissions": {
+        "canHireDirect": false,
+        "canSetSubordinateBudgets": false,
+        "canAccessCompanySecrets": false
+      },
       "metadata": {
         "source": "rensai",
         "adapterPreset": "codex-local",
@@ -68,7 +76,7 @@
       "name": "Rensai QA Agent",
       "role": "qa",
       "title": "QA Agent",
-      "icon": "✅",
+      "icon": "QA",
       "reportsToRef": "pm",
       "capabilities": "Verify acceptance criteria, test interface contracts, return sign-off or rejection to PM",
       "description": "Verify that what the platform engineer built matches what the PM specified. Receive implementation handoffs. Test against acceptance criteria, interface contracts, and edge cases. Return a structured sign-off or rejection to PM. Nothing closes without going through this gate.",
@@ -84,7 +92,11 @@
         },
         "loop": "Check assigned verification work, test acceptance criteria and contract behavior, and return sign-off or rejection to PM."
       },
-      "permissions": {"canHireDirect":false,"canSetSubordinateBudgets":false,"canAccessCompanySecrets":false},
+      "permissions": {
+        "canHireDirect": false,
+        "canSetSubordinateBudgets": false,
+        "canAccessCompanySecrets": false
+      },
       "metadata": {
         "source": "rensai",
         "adapterPreset": "codex-local",

@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-04-07T07:11:55.220600Z",
+  "workspace": "/Users/walterwork/work/rensei",
+  "baseUrl": "http://127.0.0.1:3100",
+  "commands": {
+    "offline": "bash adapters/paperclip/provision-offline.sh /Users/walterwork/work/rensei",
+    "liveApply": "bash adapters/paperclip/apply-provisioning-plan.sh --base-url http://127.0.0.1:3100 --company-id <company-id> --apply"
+  },
+  "offline": {
+    "status": "pass",
+    "message": "Offline pipeline completed and validation passed."
+  },
+  "live": {
+    "status": "pass-connectivity-only",
+    "probe": {
+      "status": "pass",
+      "url": "http://127.0.0.1:3100/api/health",
+      "httpStatus": 200,
+      "responseBody": {
+        "status": "ok",
+        "version": "2026.403.0",
+        "deploymentMode": "local_trusted",
+        "deploymentExposure": "private",
+        "authReady": true,
+        "bootstrapStatus": "ready",
+        "bootstrapInviteActive": false,
+        "features": {
+          "companyDeletionEnabled": true
+        }
+      }
+    },
+    "message": "Live endpoint connectivity passed. Use --apply to run live create-agent verification."
+  },
+  "overallStatus": "pass"
+}

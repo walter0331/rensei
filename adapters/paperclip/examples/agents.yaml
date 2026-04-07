@@ -1,0 +1,7 @@
+agents:
+  pm:
+    name: Rensai Project Manager
+  platform-engineer:
+    name: Rensai AI Platform Engineer
+  qa:
+    name: Rensai QA Agent

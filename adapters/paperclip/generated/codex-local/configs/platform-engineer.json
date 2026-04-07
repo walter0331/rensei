@@ -1,13 +1,16 @@
 {
   "name": "Rensai AI Platform Engineer",
-  "role": "platform-engineer",
+  "role": "engineer",
   "title": "AI Platform Engineer",
   "capabilities": "Implement scoped tickets, define interface contracts, hand off test surface to QA",
   "adapterType": "codex_local",
   "adapterConfig": {
     "command": "codex",
     "cwd": "/Users/walterwork/work/rensei",
-    "instructionsFilePath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/instructions/platform-engineer.md",
+    "instructionsFilePath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/instructions/platform-engineer/AGENTS.md",
+    "instructionsRootPath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/instructions/platform-engineer",
+    "instructionsEntryFile": "AGENTS.md",
+    "instructionsBundleMode": "managed",
     "model": "gpt-5.3-codex",
     "modelReasoningEffort": "high",
     "search": true,

@@ -708,6 +708,257 @@
       "requestBody": {
         "body": "QA report synced from `/Users/walterwork/work/rensei/ops/qa/T-021-paperclip-workflow-bridge.md`.\n\n# T-021 QA Report\n\n## Outcome\nsign-off\n\n## Acceptance Criteria Results\n1. pass - The repo contains a workflow bridge generator at `adapters/paperclip/gen-issue-sync-plan.sh`.\n2. pass - Running the command produces `adapters/paperclip/generated/codex-local/workflow/issues.sync-plan.json`.\n3. pass - The plan contains Paperclip issue create operations for the current ticket set.\n4. pass - The plan contains comment operations for engineer handoffs and QA reports when present.\n5. pass - The command path is documented in `adapters/paperclip/README.md`.\n\n## Contract Verification\n- Workflow preservation: pass - PM tickets become issues, and downstream engineer/QA artifacts are bridged as comments.\n- Placeholder discipline: pass - agent and issue IDs remain unresolved placeholders for later live sync.\n- Source safety: pass - source `ops/` artifacts remain unchanged.\n\n## Edge Cases Tested\n- Ticket with no handoff or QA artifact -> generator still emits create operation only.\n- Closed ticket mapping -> status maps to `done`.\n- Source mutation during generation -> not observed.\n\n## Findings\n- None. The workflow bridge satisfies the ticket requirements.\n\n## Decision\n- Ticket approved.\n- Return to PM for closure."
       }
+    },
+    {
+      "ref": "T-022-paperclip-adapter-retrospective",
+      "kind": "issue.create",
+      "endpoint": "POST /api/companies/{companyId}/issues",
+      "requestBody": {
+        "title": "T-022 Paperclip Adapter Retrospective",
+        "description": "Source ticket: /Users/walterwork/work/rensei/ops/tickets/T-022-paperclip-adapter-retrospective.md\n\nGoal:\nCapture the current Paperclip adapter maintainability issues, the factual observations from review, and what the team learned before making any immediate code changes.\n\nScope:\n- Included: retrospective review of `code_review.md` and `code_review_advice.md`\n- Included: document the issue, facts, lessons learned, and likely follow-up directions\n- Excluded: immediate refactor work\n- Excluded: changing the current Paperclip support implementation in this ticket\n\nContext Package:\n- `code_review.md`\n- `code_review_advice.md`\n- `adapters/paperclip/`\n- `scripts/rensei-init.sh`\n- `ops/tickets/T-016-paperclip-codex-local-bundle.md`\n- `ops/tickets/T-017-paperclip-org-seed-manifest.md`\n- `ops/tickets/T-018-paperclip-bootstrap-preset.md`\n- `ops/tickets/T-019-paperclip-provisioning-payloads.md`\n- `ops/tickets/T-020-paperclip-apply-command.md`\n- `ops/tickets/T-021-paperclip-workflow-bridge.md`",
+        "status": "done",
+        "priority": "high",
+        "assigneeAgentId": "{{agents.pm.id}}"
+      }
+    },
+    {
+      "ref": "T-023-paperclip-adapter-refactor-plan",
+      "kind": "issue.create",
+      "endpoint": "POST /api/companies/{companyId}/issues",
+      "requestBody": {
+        "title": "T-023 Paperclip Adapter Refactor Plan",
+        "description": "Source ticket: /Users/walterwork/work/rensei/ops/tickets/T-023-paperclip-adapter-refactor-plan.md\n\nGoal:\nDraft the first concrete PM + Engineer refactor plan for the Paperclip adapter layer based on the retrospective and research findings.\n\nScope:\n- Included: capture a sequenced refactor plan\n- Included: define what stays stable, what changes first, and what decision gates exist\n- Included: outline the first follow-up ticket sequence\n- Excluded: immediate code refactor implementation\n\nContext Package:\n- `ops/tickets/T-022-paperclip-adapter-retrospective.md`\n- `research/R-001.md`\n- `code_review.md`\n- `code_review_advice.md`\n- `PAPERCLIP-ADAPTER.md`\n- `adapters/paperclip/`\n\nAcceptance Criteria:\n1. The repo contains a refactor plan document for the Paperclip adapter layer.\n2. The plan clearly separates PM sequencing concerns from Engineer implementation concerns.\n3. The plan states what must remain stable during refactor.\n4. The plan proposes a concrete next-ticket sequence rather than a vague rewrite recommendation.\n5. The plan does not require immediate code changes in this ticket.",
+        "status": "done",
+        "priority": "high",
+        "assigneeAgentId": "{{agents.pm.id}}"
+      }
+    },
+    {
+      "ref": "T-024-paperclip-typed-adapter-spike",
+      "kind": "issue.create",
+      "endpoint": "POST /api/companies/{companyId}/issues",
+      "requestBody": {
+        "title": "T-024 Paperclip Typed Adapter Spike",
+        "description": "Source ticket: /Users/walterwork/work/rensei/ops/tickets/T-024-paperclip-typed-adapter-spike.md\n\nGoal:\nEvaluate the best typed implementation path for `adapters/paperclip/` so the refactor can proceed from evidence instead of intuition.\n\nScope:\n- Included: compare Python-first and TypeScript-first adapter paths\n- Included: evaluate impact on role metadata, serialization, validation, orchestration, and contributor ergonomics\n- Included: recommend a staged migration path for the current adapter layer\n- Excluded: full implementation rewrite\n- Excluded: changing current generated outputs in this ticket\n\nContext Package:\n- `PAPERCLIP-REFACTOR-PLAN.md`\n- `ops/tickets/T-022-paperclip-adapter-retrospective.md`\n- `research/R-001.md`\n- `code_review.md`\n- `code_review_advice.md`\n- `adapters/paperclip/`\n- `scripts/rensei-init.sh`\n\nAcceptance Criteria:\n1. The repo contains a typed-adapter spike document for the Paperclip layer.\n2. The spike compares Python-first and TypeScript-first approaches against the current adapter needs.\n3. The spike recommends one target direction and explains why it fits Rensei better than the alternative.\n4. The spike proposes a staged migration path that preserves current outputs during transition.\n5. QA can verify the result by file inspection alone.",
+        "status": "done",
+        "priority": "high",
+        "assigneeAgentId": "{{agents.platform-engineer.id}}"
+      }
+    },
+    {
+      "ref": "T-024-paperclip-typed-adapter-spike.handoff",
+      "kind": "issue.comment",
+      "dependsOnRefs": [
+        "T-024-paperclip-typed-adapter-spike"
+      ],
+      "endpoint": "POST /api/issues/{{issues.T-024-paperclip-typed-adapter-spike.id}}/comments",
+      "requestBody": {
+        "body": "Engineer handoff synced from `/Users/walterwork/work/rensei/ops/handoffs/T-024-paperclip-typed-adapter-spike.md`.\n\n# T-024 Engineer Handoff\n\n## Implementation Summary\n- Added the typed-path spike at `adapters/paperclip/TYPED-ADAPTER-SPIKE.md`.\n- Recommended a Python-first adapter refactor path.\n\n## Files Changed\n- `/adapters/paperclip/TYPED-ADAPTER-SPIKE.md`\n\n## Test Surface\n- Verify the spike document exists.\n- Verify it compares the immediate Python-first path against a deferred TypeScript-first path.\n- Verify it recommends a staged migration path rather than a full rewrite."
+      }
+    },
+    {
+      "ref": "T-024-paperclip-typed-adapter-spike.qa",
+      "kind": "issue.comment",
+      "dependsOnRefs": [
+        "T-024-paperclip-typed-adapter-spike"
+      ],
+      "endpoint": "POST /api/issues/{{issues.T-024-paperclip-typed-adapter-spike.id}}/comments",
+      "requestBody": {
+        "body": "QA report synced from `/Users/walterwork/work/rensei/ops/qa/T-024-paperclip-typed-adapter-spike.md`.\n\n# T-024 QA Report\n\n## Outcome\nsign-off\n\n## Findings\n- None.\n\n## Decision\n- The spike document exists, recommends a Python-first path, and provides a staged migration shape."
+      }
+    },
+    {
+      "ref": "T-025-paperclip-structured-role-metadata",
+      "kind": "issue.create",
+      "endpoint": "POST /api/companies/{companyId}/issues",
+      "requestBody": {
+        "title": "T-025 Paperclip Structured Role Metadata",
+        "description": "Source ticket: /Users/walterwork/work/rensei/ops/tickets/T-025-paperclip-structured-role-metadata.md\n\nGoal:\nReplace fragmented Paperclip role metadata logic with a structured metadata source that is easier to extend and review.\n\nScope:\n- Included: add structured role metadata files\n- Included: document the adapter metadata boundary\n- Excluded: changing authored role truth in `agents/`\n\nAcceptance Criteria:\n1. The repo contains structured role metadata files for PM, platform-engineer, and QA.\n2. The new metadata keeps each role's adapter defaults in one place.\n3. The adapter metadata boundary is documented.\n4. Authored role contracts remain in `agents/`.\n5. QA can verify the result by file inspection.",
+        "status": "done",
+        "priority": "high",
+        "assigneeAgentId": "{{agents.platform-engineer.id}}"
+      }
+    },
+    {
+      "ref": "T-025-paperclip-structured-role-metadata.handoff",
+      "kind": "issue.comment",
+      "dependsOnRefs": [
+        "T-025-paperclip-structured-role-metadata"
+      ],
+      "endpoint": "POST /api/issues/{{issues.T-025-paperclip-structured-role-metadata.id}}/comments",
+      "requestBody": {
+        "body": "Engineer handoff synced from `/Users/walterwork/work/rensei/ops/handoffs/T-025-paperclip-structured-role-metadata.md`.\n\n# T-025 Engineer Handoff\n\n## Implementation Summary\n- Added structured role metadata files under `adapters/paperclip/roles/`.\n- Added `adapters/paperclip/ROLE-METADATA.md` to document the adapter metadata boundary.\n\n## Files Changed\n- `/adapters/paperclip/roles/pm.json`\n- `/adapters/paperclip/roles/platform-engineer.json`\n- `/adapters/paperclip/roles/qa.json`\n- `/adapters/paperclip/ROLE-METADATA.md`\n\n## Test Surface\n- Verify the role metadata files exist.\n- Verify adapter defaults now live in one file per role.\n- Verify the metadata boundary doc keeps authored role truth in `agents/`."
+      }
+    },
+    {
+      "ref": "T-025-paperclip-structured-role-metadata.qa",
+      "kind": "issue.comment",
+      "dependsOnRefs": [
+        "T-025-paperclip-structured-role-metadata"
+      ],
+      "endpoint": "POST /api/issues/{{issues.T-025-paperclip-structured-role-metadata.id}}/comments",
+      "requestBody": {
+        "body": "QA report synced from `/Users/walterwork/work/rensei/ops/qa/T-025-paperclip-structured-role-metadata.md`.\n\n# T-025 QA Report\n\n## Outcome\nsign-off\n\n## Findings\n- None.\n\n## Decision\n- Structured role metadata exists per role and the adapter metadata boundary is documented without moving authored role truth out of `agents/`."
+      }
+    },
+    {
+      "ref": "T-026-paperclip-safe-serialization-refactor",
+      "kind": "issue.create",
+      "endpoint": "POST /api/companies/{companyId}/issues",
+      "requestBody": {
+        "title": "T-026 Paperclip Safe Serialization Refactor",
+        "description": "Source ticket: /Users/walterwork/work/rensei/ops/tickets/T-026-paperclip-safe-serialization-refactor.md\n\nGoal:\nMove Paperclip generation logic to safer standalone Python modules so JSON output is built through structured serialization instead of manual shell assembly.\n\nScope:\n- Included: standalone Python generation/apply modules\n- Included: preserve current shell entrypoints\n- Excluded: output format changes\n\nAcceptance Criteria:\n1. The repo contains standalone Python modules for bundle, org seed, provisioning, apply, and workflow sync generation.\n2. Existing shell entrypoints delegate to the new Python modules.\n3. Generated outputs remain available under the current paths.\n4. Manual JSON assembly is removed from the main adapter generation path.\n5. QA can verify the result by file inspection and one local generation run.",
+        "status": "done",
+        "priority": "high",
+        "assigneeAgentId": "{{agents.platform-engineer.id}}"
+      }
+    },
+    {
+      "ref": "T-026-paperclip-safe-serialization-refactor.handoff",
+      "kind": "issue.comment",
+      "dependsOnRefs": [
+        "T-026-paperclip-safe-serialization-refactor"
+      ],
+      "endpoint": "POST /api/issues/{{issues.T-026-paperclip-safe-serialization-refactor.id}}/comments",
+      "requestBody": {
+        "body": "Engineer handoff synced from `/Users/walterwork/work/rensei/ops/handoffs/T-026-paperclip-safe-serialization-refactor.md`.\n\n# T-026 Engineer Handoff\n\n## Implementation Summary\n- Moved adapter logic into standalone Python modules under `adapters/paperclip/python/`.\n- Updated shell entrypoints to delegate to Python modules.\n- Preserved generated output paths.\n\n## Files Changed\n- `/adapters/paperclip/python/common.py`\n- `/adapters/paperclip/python/generate_bundle.py`\n- `/adapters/paperclip/python/generate_org_seed.py`\n- `/adapters/paperclip/python/generate_provisioning.py`\n- `/adapters/paperclip/python/apply_plan.py`\n- `/adapters/paperclip/python/generate_issue_sync.py`\n- `/adapters/paperclip/gen-codex-local-bundle.sh`\n- `/adapters/paperclip/gen-org-seed.sh`\n- `/adapters/paperclip/gen-provisioning-payloads.sh`\n- `/adapters/paperclip/apply-provisioning-plan.sh`\n- `/adapters/paperclip/gen-issue-sync-plan.sh`\n\n## Test Surface\n- Run `bash adapters/paperclip/provision-offline.sh /Users/walterwork/work/rensei`.\n- Verify generated outputs still appear under `adapters/paperclip/generated/codex-local/`.\n- Verify the main generation path no longer depends on manual shell JSON assembly."
+      }
+    },
+    {
+      "ref": "T-026-paperclip-safe-serialization-refactor.qa",
+      "kind": "issue.comment",
+      "dependsOnRefs": [
+        "T-026-paperclip-safe-serialization-refactor"
+      ],
+      "endpoint": "POST /api/issues/{{issues.T-026-paperclip-safe-serialization-refactor.id}}/comments",
+      "requestBody": {
+        "body": "QA report synced from `/Users/walterwork/work/rensei/ops/qa/T-026-paperclip-safe-serialization-refactor.md`.\n\n# T-026 QA Report\n\n## Outcome\nsign-off\n\n## Findings\n- None.\n\n## Decision\n- Standalone Python modules now drive the adapter generation path, shell entrypoints remain stable, and generated outputs still succeed."
+      }
+    },
+    {
+      "ref": "T-027-paperclip-offline-orchestrator-entrypoint",
+      "kind": "issue.create",
+      "endpoint": "POST /api/companies/{companyId}/issues",
+      "requestBody": {
+        "title": "T-027 Paperclip Offline Orchestrator Entrypoint",
+        "description": "Source ticket: /Users/walterwork/work/rensei/ops/tickets/T-027-paperclip-offline-orchestrator-entrypoint.md\n\nGoal:\nProvide one obvious offline command for generating the full Paperclip adapter pipeline.\n\nScope:\n- Included: single offline orchestrator command\n- Included: run generation plus validation in sequence\n- Excluded: live apply by default\n\nAcceptance Criteria:\n1. The repo contains an offline orchestrator entrypoint.\n2. Running the orchestrator generates the full offline Paperclip adapter pipeline.\n3. The orchestrator preserves dry-run behavior for apply.\n4. The command path is documented.\n5. QA can verify the result by one local command.",
+        "status": "done",
+        "priority": "high",
+        "assigneeAgentId": "{{agents.platform-engineer.id}}"
+      }
+    },
+    {
+      "ref": "T-027-paperclip-offline-orchestrator-entrypoint.handoff",
+      "kind": "issue.comment",
+      "dependsOnRefs": [
+        "T-027-paperclip-offline-orchestrator-entrypoint"
+      ],
+      "endpoint": "POST /api/issues/{{issues.T-027-paperclip-offline-orchestrator-entrypoint.id}}/comments",
+      "requestBody": {
+        "body": "Engineer handoff synced from `/Users/walterwork/work/rensei/ops/handoffs/T-027-paperclip-offline-orchestrator-entrypoint.md`.\n\n# T-027 Engineer Handoff\n\n## Implementation Summary\n- Added `adapters/paperclip/provision-offline.sh`.\n- Added Python orchestrator `adapters/paperclip/python/orchestrate_offline.py`.\n- Wired the offline pipeline into one command.\n\n## Files Changed\n- `/adapters/paperclip/provision-offline.sh`\n- `/adapters/paperclip/python/orchestrate_offline.py`\n- `/adapters/paperclip/README.md`\n\n## Test Surface\n- Run `bash adapters/paperclip/provision-offline.sh /Users/walterwork/work/rensei`.\n- Verify bundle, org seed, provisioning plan, apply preview, workflow sync plan, and validation all complete."
+      }
+    },
+    {
+      "ref": "T-027-paperclip-offline-orchestrator-entrypoint.qa",
+      "kind": "issue.comment",
+      "dependsOnRefs": [
+        "T-027-paperclip-offline-orchestrator-entrypoint"
+      ],
+      "endpoint": "POST /api/issues/{{issues.T-027-paperclip-offline-orchestrator-entrypoint.id}}/comments",
+      "requestBody": {
+        "body": "QA report synced from `/Users/walterwork/work/rensei/ops/qa/T-027-paperclip-offline-orchestrator-entrypoint.md`.\n\n# T-027 QA Report\n\n## Outcome\nsign-off\n\n## Findings\n- None.\n\n## Decision\n- The offline orchestrator exists, runs the full offline pipeline, and keeps apply in dry-run mode."
+      }
+    },
+    {
+      "ref": "T-028-paperclip-validation-boundary",
+      "kind": "issue.create",
+      "endpoint": "POST /api/companies/{companyId}/issues",
+      "requestBody": {
+        "title": "T-028 Paperclip Validation Boundary",
+        "description": "Source ticket: /Users/walterwork/work/rensei/ops/tickets/T-028-paperclip-validation-boundary.md\n\nGoal:\nAdd explicit validation for adapter role metadata and generated artifacts.\n\nScope:\n- Included: validation command and validation module\n- Included: checks for role metadata and generated outputs\n- Excluded: full JSON Schema system\n\nAcceptance Criteria:\n1. The repo contains a validation command for the Paperclip adapter layer.\n2. Validation checks required role metadata fields.\n3. Validation checks expected generated artifacts.\n4. Validation can run locally without a live Paperclip instance.\n5. QA can verify the result by one local validation command.",
+        "status": "done",
+        "priority": "high",
+        "assigneeAgentId": "{{agents.platform-engineer.id}}"
+      }
+    },
+    {
+      "ref": "T-028-paperclip-validation-boundary.handoff",
+      "kind": "issue.comment",
+      "dependsOnRefs": [
+        "T-028-paperclip-validation-boundary"
+      ],
+      "endpoint": "POST /api/issues/{{issues.T-028-paperclip-validation-boundary.id}}/comments",
+      "requestBody": {
+        "body": "Engineer handoff synced from `/Users/walterwork/work/rensei/ops/handoffs/T-028-paperclip-validation-boundary.md`.\n\n# T-028 Engineer Handoff\n\n## Implementation Summary\n- Added adapter validation command at `adapters/paperclip/validate.sh`.\n- Added validation module at `adapters/paperclip/python/validate_adapter.py`.\n\n## Files Changed\n- `/adapters/paperclip/validate.sh`\n- `/adapters/paperclip/python/validate_adapter.py`\n- `/adapters/paperclip/README.md`\n\n## Test Surface\n- Run `bash adapters/paperclip/validate.sh`.\n- Verify it checks role metadata and generated artifact presence."
+      }
+    },
+    {
+      "ref": "T-028-paperclip-validation-boundary.qa",
+      "kind": "issue.comment",
+      "dependsOnRefs": [
+        "T-028-paperclip-validation-boundary"
+      ],
+      "endpoint": "POST /api/issues/{{issues.T-028-paperclip-validation-boundary.id}}/comments",
+      "requestBody": {
+        "body": "QA report synced from `/Users/walterwork/work/rensei/ops/qa/T-028-paperclip-validation-boundary.md`.\n\n# T-028 QA Report\n\n## Outcome\nsign-off\n\n## Findings\n- None.\n\n## Decision\n- The validation boundary exists, runs locally, and checks both structured role metadata and generated adapter outputs."
+      }
+    },
+    {
+      "ref": "T-029-bootstrap-parser-review",
+      "kind": "issue.create",
+      "endpoint": "POST /api/companies/{companyId}/issues",
+      "requestBody": {
+        "title": "T-029 Bootstrap Parser Review",
+        "description": "Source ticket: /Users/walterwork/work/rensei/ops/tickets/T-029-bootstrap-parser-review.md\n\nGoal:\nRecord the decision on whether to change the current bootstrap preset parser during this refactor phase.\n\nScope:\n- Included: review current parser limits\n- Included: document keep-or-change decision\n- Excluded: parser rewrite\n\nAcceptance Criteria:\n1. The repo contains a bootstrap parser review document.\n2. The document states the current decision clearly.\n3. The document records the parser limits.\n4. The document explains why parser refactor is or is not included now.\n5. QA can verify the result by file inspection.",
+        "status": "done",
+        "priority": "high",
+        "assigneeAgentId": "{{agents.pm.id}}"
+      }
+    },
+    {
+      "ref": "T-029-bootstrap-parser-review.handoff",
+      "kind": "issue.comment",
+      "dependsOnRefs": [
+        "T-029-bootstrap-parser-review"
+      ],
+      "endpoint": "POST /api/issues/{{issues.T-029-bootstrap-parser-review.id}}/comments",
+      "requestBody": {
+        "body": "Engineer handoff synced from `/Users/walterwork/work/rensei/ops/handoffs/T-029-bootstrap-parser-review.md`.\n\n# T-029 Engineer Handoff\n\n## Implementation Summary\n- Added `BOOTSTRAP-PARSER-REVIEW.md`.\n- Recorded the decision to keep the current parser for now and documented its limits.\n\n## Files Changed\n- `/BOOTSTRAP-PARSER-REVIEW.md`\n\n## Test Surface\n- Verify the review document exists.\n- Verify it states the current decision, parser limits, and follow-up rule clearly."
+      }
+    },
+    {
+      "ref": "T-029-bootstrap-parser-review.qa",
+      "kind": "issue.comment",
+      "dependsOnRefs": [
+        "T-029-bootstrap-parser-review"
+      ],
+      "endpoint": "POST /api/issues/{{issues.T-029-bootstrap-parser-review.id}}/comments",
+      "requestBody": {
+        "body": "QA report synced from `/Users/walterwork/work/rensei/ops/qa/T-029-bootstrap-parser-review.md`.\n\n# T-029 QA Report\n\n## Outcome\nsign-off\n\n## Findings\n- None.\n\n## Decision\n- The bootstrap parser review exists and clearly records the keep-for-now decision plus parser limits."
+      }
+    },
+    {
+      "ref": "T-030-paperclip-testing-flow-optimization",
+      "kind": "issue.create",
+      "endpoint": "POST /api/companies/{companyId}/issues",
+      "requestBody": {
+        "title": "T-030 Paperclip Testing Flow Optimization",
+        "description": "Source ticket: /Users/walterwork/work/rensei/ops/tickets/T-030-paperclip-testing-flow-optimization.md\n\nGoal:\nDesign and implement a better Paperclip testing flow so Codex can verify the Paperclip integration directly as much as possible instead of depending on manual user-run validation steps.\n\nScope:\n- Included: investigate why Codex cannot directly verify the local Paperclip server\n- Included: document the current testing bottleneck between repo-local generation and live Paperclip validation\n- Included: propose and then implement the best testing flow for this environment\n- Excluded: changing the Paperclip product itself\n\nAcceptance Criteria:\n1. The repo contains a documented explanation of the current Paperclip testing access limitation.\n2. The team defines the target testing flow for Paperclip integration validation.\n3. The target flow minimizes manual user steps and makes any required user step explicit and reproducible.\n4. The ticket sequence or implementation plan for that improved testing flow is documented.\n5. QA can verify the result by file inspection and, if applicable, one repeatable local verification path.",
+        "status": "todo",
+        "priority": "high",
+        "assigneeAgentId": "{{agents.platform-engineer.id}}"
+      }
+    },
+    {
+      "ref": "T-030-paperclip-testing-flow-optimization.handoff",
+      "kind": "issue.comment",
+      "dependsOnRefs": [
+        "T-030-paperclip-testing-flow-optimization"
+      ],
+      "endpoint": "POST /api/issues/{{issues.T-030-paperclip-testing-flow-optimization.id}}/comments",
+      "requestBody": {
+        "body": "Engineer handoff synced from `/Users/walterwork/work/rensei/ops/handoffs/T-030-paperclip-testing-flow-optimization.md`.\n\n# T-030 Engineer Handoff\n\n## Implementation Summary\n- Added one integrated verification command:\n  - `adapters/paperclip/verify-integration.sh`\n- Added verification orchestration module:\n  - `adapters/paperclip/python/verify_integration.py`\n- Updated workflow documentation to explain the environment-boundary access limitation and the deterministic fallback path:\n  - `ops/paperclip-auto-verification-workflow.md`\n- Updated adapter docs with the new command and report contract:\n  - `adapters/paperclip/README.md`\n\n## Interface Contract\n\n### Inputs\n- Required:\n  - absolute workspace path (`/absolute/workspace/path`)\n- Optional:\n  - `--base-url` (default: `http://127.0.0.1:3100`)\n  - `--company-id`\n  - `--api-token` (required only for non-local apply)\n  - `--apply` to execute live create-agent calls\n  - `--skip-live` to run offline-only verification\n- Constraints:\n  - offline pipeline must pass before live checks are considered successful\n  - verification must emit a deterministic machine-readable report\n  - fallback behavior must be explicit when live endpoint access is unavailable\n\n### Outputs\n- Required artifacts created:\n  - `adapters/paperclip/generated/codex-local/verification/verify-integration.report.json`\n  - existing offline artifacts under `adapters/paperclip/generated/codex-local/`\n- Conditional artifacts:\n  - `adapters/paperclip/generated/codex-local/provisioning/last-apply.json` (when `--apply` succeeds)\n- Required output properties:\n  - report includes `overallStatus`\n  - report includes explicit `live.recommendedUserStep.runFromHostShell` when live access is unavailable\n  - report uses deterministic status branches:\n    - `pass`\n    - `pass-offline-only`\n    - `partial-needs-user-step`\n    - `fail`\n\n### Failure Behavior\n- Offline pipeline failure returns exit code `1` and sets report `overallStatus` to `fail`.\n- Live endpoint access failure returns exit code `2` and sets report `overallStatus` to `partial-needs-user-step`.\n- Live apply failure returns exit code `1` and leaves failure evidence in report and apply artifacts.\n\n## Files Changed\n- `/adapters/paperclip/verify-integration.sh`\n- `/adapters/paperclip/python/verify_integration.py`\n- `/adapters/paperclip/README.md`\n- `/ops/paperclip-auto-verification-workflow.md`\n- `/ops/handoffs/T-030-paperclip-testing-flow-optimization.md`\n\n## Test Surface\n- Acceptance criterion 1:\n  - Inspect `ops/paperclip-auto-verification-workflow.md`.\n  - Verify it documents the testing access limitation as an environment boundary.\n- Acceptance criterion 2:\n  - Verify target flow is defined around `bash adapters/paperclip/verify-integration.sh /Users/walterwork/work/rensei`.\n- Acceptance criterion 3:\n  - Run:\n    - `bash adapters/paperclip/verify-integration.sh /Users/walterwork/work/rensei`\n  - Verify the report exists:\n    - `adapters/paperclip/generated/codex-local/verification/verify-integration.report.json`\n  - If live is unavailable, verify the report includes `recommendedUserStep.runFromHostShell`.\n- Acceptance criterion 4:\n  - Verify ticket sequence is documented in `ops/paperclip-auto-verification-workflow.md` under `Ticket Sequence For Continued Improvement`.\n- Acceptance criterion 5:\n  - Verify all above by file inspection plus the single repeatable command path.\n\n## Token Budget Note\n- Not applicable for this ticket. The deliverable is verification workflow/tooling documentation and command orchestration.\n\n## Assumptions Log\n- Assumed local Paperclip runs on `127.0.0.1:3100` in this environment unless overridden.\n- Assumed partial completion (`exit 2`) is the safest deterministic signal when offline verification passes but live verification is blocked by runtime boundaries."
+      }
     }
   ]
 }
