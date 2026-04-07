@@ -1,0 +1,127 @@
+{
+  "generatedFromPlan": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/provisioning/create-agents.plan.json",
+  "mode": "dry-run",
+  "operations": [
+    {
+      "ref": "pm",
+      "order": 1,
+      "method": "POST",
+      "url": "POST /api/companies/{companyId}/agents",
+      "dependsOnRefs": [],
+      "requestBody": {
+        "name": "Rensai Project Manager",
+        "role": "pm",
+        "title": "Project Manager",
+        "capabilities": "Break goals into tickets, coordinate engineer and QA flow, gate completion on QA sign-off",
+        "adapterType": "codex_local",
+        "adapterConfig": {
+          "adapter": "codex_local",
+          "configPath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/configs/pm.json",
+          "instructionsFilePath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/instructions/pm.md"
+        },
+        "budgetMonthlyCents": 2500,
+        "runtimeConfig": {
+          "schedule": {
+            "enabled": false,
+            "intervalSec": 0,
+            "maxConcurrentRuns": 1
+          },
+          "loop": "Review assigned goals, break them into tickets, route work to engineer and QA, and close work only after QA sign-off."
+        },
+        "permissions": {
+          "canHireDirect": false,
+          "canSetSubordinateBudgets": true,
+          "canAccessCompanySecrets": false
+        },
+        "metadata": {
+          "source": "rensai",
+          "adapterPreset": "codex-local",
+          "generatedFromRolePath": "/Users/walterwork/work/rensei/agents/pm"
+        },
+        "reportsTo": null
+      }
+    },
+    {
+      "ref": "platform-engineer",
+      "order": 2,
+      "method": "POST",
+      "url": "POST /api/companies/{companyId}/agents",
+      "dependsOnRefs": [
+        "pm"
+      ],
+      "requestBody": {
+        "name": "Rensai AI Platform Engineer",
+        "role": "platform-engineer",
+        "title": "AI Platform Engineer",
+        "capabilities": "Implement scoped tickets, define interface contracts, hand off test surface to QA",
+        "adapterType": "codex_local",
+        "adapterConfig": {
+          "adapter": "codex_local",
+          "configPath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/configs/platform-engineer.json",
+          "instructionsFilePath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/instructions/platform-engineer.md"
+        },
+        "budgetMonthlyCents": 5000,
+        "runtimeConfig": {
+          "schedule": {
+            "enabled": false,
+            "intervalSec": 0,
+            "maxConcurrentRuns": 1
+          },
+          "loop": "Check assigned implementation work, build scoped changes, document the interface contract, and hand the test surface to QA."
+        },
+        "permissions": {
+          "canHireDirect": false,
+          "canSetSubordinateBudgets": false,
+          "canAccessCompanySecrets": false
+        },
+        "metadata": {
+          "source": "rensai",
+          "adapterPreset": "codex-local",
+          "generatedFromRolePath": "/Users/walterwork/work/rensei/agents/platform-engineer"
+        },
+        "reportsTo": "{{refs.pm.id}}"
+      }
+    },
+    {
+      "ref": "qa",
+      "order": 3,
+      "method": "POST",
+      "url": "POST /api/companies/{companyId}/agents",
+      "dependsOnRefs": [
+        "pm"
+      ],
+      "requestBody": {
+        "name": "Rensai QA Agent",
+        "role": "qa",
+        "title": "QA Agent",
+        "capabilities": "Verify acceptance criteria, test interface contracts, return sign-off or rejection to PM",
+        "adapterType": "codex_local",
+        "adapterConfig": {
+          "adapter": "codex_local",
+          "configPath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/configs/qa.json",
+          "instructionsFilePath": "/Users/walterwork/work/rensei/adapters/paperclip/generated/codex-local/instructions/qa.md"
+        },
+        "budgetMonthlyCents": 2500,
+        "runtimeConfig": {
+          "schedule": {
+            "enabled": false,
+            "intervalSec": 0,
+            "maxConcurrentRuns": 1
+          },
+          "loop": "Check assigned verification work, test acceptance criteria and contract behavior, and return sign-off or rejection to PM."
+        },
+        "permissions": {
+          "canHireDirect": false,
+          "canSetSubordinateBudgets": false,
+          "canAccessCompanySecrets": false
+        },
+        "metadata": {
+          "source": "rensai",
+          "adapterPreset": "codex-local",
+          "generatedFromRolePath": "/Users/walterwork/work/rensei/agents/qa"
+        },
+        "reportsTo": "{{refs.pm.id}}"
+      }
+    }
+  ]
+}
